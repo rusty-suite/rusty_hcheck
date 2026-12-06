@@ -8,6 +8,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/) 
 
 ## [Non publié]
 
+## [0.8.0] - 2026-12-06
+
 ### Ajouté
 - Signature numérique des programmes Windows (.exe, .dll…) : signataire, autorité, validité du certificat, horodatage, numéro de série et empreintes du certificat. Le contenu est comparé à celui qui a été signé (fichier modifié repéré, sous Windows comme sous Linux) ; sous Windows, l'avis du système s'ajoute (autorité reconnue, certificat révoqué ou banni).
 
