@@ -243,6 +243,9 @@ pub struct RustyHcheckApp {
     action: ActionButton,
     multi: Option<MultiFileState>,
     multi_action: ActionButton,
+    /// Signature numérique du fichier affiché (programmes Windows), et sa lecture en cours.
+    sig: Option<crate::signature_view::SigView>,
+    sig_rx: Option<Receiver<crate::signature_view::SigView>>,
 
     // Commun (charte)
     logo: Logo,
@@ -300,6 +303,8 @@ impl RustyHcheckApp {
             action: ActionButton::default(),
             multi: None,
             multi_action: ActionButton::default(),
+            sig: None,
+            sig_rx: None,
             logo,
             task_logo: Logo::new(LogoAnim::Orbit),
             lang,
@@ -395,6 +400,8 @@ impl RustyHcheckApp {
     fn reset(&mut self) {
         self.multi = None;
         self.target_file = None;
+        self.sig = None;
+        self.sig_rx = None;
         self.auto_checksum_found = None;
         self.checksum_path.clear();
         self.manual_hash.clear();
@@ -760,6 +767,21 @@ impl RustyHcheckApp {
             VerifyState::Failure(exp, comp) => self.result_banner(ui, Tone::Error, "verification_failed", "file_modified", &exp, &comp),
             VerifyState::Error(msg) => ui::banner(ui, Tone::Error, &self.ui("result_error"), Some(&msg.text(&self.lang))),
         }
+        self.signature(ui, &target);
+    }
+
+    /// Signature numérique du fichier : lue une fois par fichier, en tâche de fond.
+    fn signature(&mut self, ui: &mut egui::Ui, target: &Path) {
+        if let Some(view) = self.sig_rx.as_ref().and_then(|rx| rx.try_recv().ok()) {
+            self.sig_rx = None;
+            self.sig = Some(view);
+        }
+        let current = self.sig.as_ref().is_some_and(|v| v.path == target);
+        if !current && self.sig_rx.is_none() {
+            self.sig = None;
+            self.sig_rx = Some(crate::signature_view::start(target, ui.ctx()));
+        }
+        crate::signature_view::show(ui, &self.lang, self.sig.as_ref().filter(|v| v.path == target), self.sig_rx.is_some());
     }
 
     fn result_banner(&self, ui: &mut egui::Ui, tone: Tone, title: &str, text: &str, expected: &str, computed: &str) {
