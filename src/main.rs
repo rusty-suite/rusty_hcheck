@@ -17,6 +17,7 @@
 // la dernière mise à jour (retour arrière automatique si elle a planté, charte 06).
 // =============================================================================
 
+mod authenticode; // Signature numérique des programmes Windows (Authenticode)
 mod checksum; // Lecture des fichiers checksum (.sha256, SHA256SUMS…)
 mod cli; // Ligne de commande
 mod gui; // Interface graphique (charte Rusty Suite, via rusty_kit)
@@ -24,6 +25,7 @@ mod hasher; // Calcul des empreintes (MD5, SHA-1, SHA-2, CRC32)
 mod integration; // Menu contextuel (registre Windows, Nautilus, Dolphin, Thunar)
 mod language; // Packs de langue de l'application et messages traduits
 mod migrate; // Reprise des données après le renommage de l'application
+mod signature_view; // Carte « Signature numérique » de l'interface
 
 use std::path::PathBuf;
 use std::sync::Arc;
