@@ -1,6 +1,6 @@
 [package]
 name = "rusty_hcheck"
-version = "0.8.0"
+version = "0.8.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 
@@ -15,8 +15,8 @@ egui = "0.31"
 rfd = "0.15"
 
 # Charte Rusty Suite : thème, composants, langues, mise à jour (versions épinglées)
-rusty_ui = { git = "https://github.com/rusty-suite/rusty_kit", tag = "v0.14.0" }
-rusty_core = { git = "https://github.com/rusty-suite/rusty_kit", tag = "v0.14.0" }
+rusty_ui = { git = "https://github.com/rusty-suite/rusty_kit", tag = "v0.26.0" }
+rusty_core = { git = "https://github.com/rusty-suite/rusty_kit", tag = "v0.26.0" }
 log = "0.4"
 
 # Hashing
